@@ -36,6 +36,12 @@
             <title>Image height</title>
             <default>250</default>
         </field>
+        <field name="border_radius" type="zope.schema.Int">
+            <description>Leave empty to disable</description>
+            <required>False</required>
+            <title>Image corner radius</title>
+            <default></default>
+        </field>
         <field name="image_width" type="zope.schema.Int">
             <description>Choose Image width pixels</description>
             <required>True</required>

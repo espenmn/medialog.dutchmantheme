@@ -3,7 +3,8 @@
   class="disabled-${view/data/disabled|None}"
   tal:condition="view/editmode|None"
   tal:define="image_width  view/data/image_width|None;
-              image_height view/data/image_height|None"> 
+              image_height view/data/image_height|None;
+              bradius view/data/border_radius|None;"> 
      <ol class="flex flex-wrap">
       <tal:image tal:repeat="item view/get_items|None">
         <li tal:define="obj item/getObject;
@@ -11,7 +12,7 @@
                scaled_image python:scale_func.scale('image', width=image_width, height=image_height, mode='contain')"
                tal:condition="scaled_image">
           <figure>
-            <a href="${item/getURL|item/absolute_url}" class="margin-0 padding-0">
+            <a href="${item/getURL|item/absolute_url}" class="margin-0 padding-0 bradius-${bradius}">
               <img  class="image-popup"
                     tal:replace="structure python:scaled_image.tag()"
                     tal:on-error=""
@@ -59,6 +60,8 @@
       width: ${image_width|None}px;
       color: #999;
     }
+
+    .bradius-${bradius} img {border-radius: ${bradius}px}
 
     </style>
 </section>
