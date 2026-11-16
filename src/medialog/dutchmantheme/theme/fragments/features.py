@@ -47,7 +47,7 @@ def get_items(self):
         folder_path = '/'.join(mappe.getPhysicalPath())
         if mappe.portal_type != 'Collection':
             return self.context.portal_catalog(path={'query': folder_path, 'depth': 1}, sort_on=sorton, sort_order=sort_order, Language=language)
-        
+     
         query = mappe.query
         query_dict = {q['i']: q['v'] for q in query if 'i' in q and 'v' in q}
         return self.context.portal_catalog(**query_dict) 
