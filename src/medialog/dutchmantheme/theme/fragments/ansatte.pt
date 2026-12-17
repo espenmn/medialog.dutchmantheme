@@ -25,11 +25,13 @@
                               </a>
                               <div class="media-body padding-20">
                                 <a href="${item_url}">
-                                  <h2 class="media-heading"><span class="fornavn">${item/fornavn}</span><br/><span class="etternavn">${item/etternavn}</span></h2>
+                                  <h2 class="media-heading"><span class="fornavn">${item/fornavn|None}</span><br/>
+                                  <span class="etternavn">${item/etternavn|None}</span></h2>
                                 </a>
-                                <p class="work-title plone-link"><b>${item/tittel}</b></p>
+                                <p class="work-title plone-link"><b>${item/tittel|None}</b></p>
                                 <!--hr/-->
-                                <p><a   href="tel:${item/telefon}" tal:condition="item/telefon"><i class="fa fa-phone"/>&nbsp; ${item/telefon}</a> <br/> <tal:check  tal:condition="item/mobil"><a href="tel:${item/mobil}"><i class="fa fa-mobile"/> &nbsp; ${item/mobil}</a></tal:check> &nbsp;</p>
+                                <p><a   href="tel:${item/telefon}" tal:condition="item/telefon"><i class="fa fa-phone"/>&nbsp; ${item/telefon}</a> <br/> 
+                                  <tal:check  tal:condition="item/mobil"><a href="tel:${item/mobil}"><i class="fa fa-mobile"/> &nbsp; ${item/mobil}</a></tal:check> &nbsp;</p>
                                 <p class="eposten"><a mailto="tel:${item/epost}" tal:condition="item/epost"><i class="fa fa-envelope-o" /> ${item/epost}</a></p>
                               </div>
                             </tal:define>
